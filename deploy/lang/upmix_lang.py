@@ -1642,7 +1642,7 @@ CM_TEXTS = {
     ],
 }
 
-# Slots 1525..1578 in HMIConnectivityEvoHigh (text ids 2501525..2501578),
+# Slots 1525..1587 in HMIConnectivityEvoHigh (text ids 2501525..2501587),
 # kept in lockstep with CarPlaySettingsUi.FALLBACK_TEXTS:
 # 25: TEXT_WIRELESS_CARPLAY            (2501525)
 # 26: TEXT_WIRELESS_CARPLAY_HINT       (2501526)
@@ -1698,6 +1698,15 @@ CM_TEXTS = {
 # 76: TEXT_FAV_EMPTY_DISCONNECTED_HINT (2501576)
 # 77: TEXT_FAV_EMPTY_ENHANCED_HINT     (2501577)
 # 78: TEXT_FAV_EMPTY_REFRESH_HINT      (2501578)
+# 79: TEXT_RGI_INFO_VIEW               (2501579)
+# 80: TEXT_RGI_INFO_VIEW_ROAD          (2501580)
+# 81: TEXT_RGI_INFO_VIEW_ARRIVAL       (2501581)
+# 82: TEXT_RGI_INFO_VIEW_HINT          (2501582)
+# 83: TEXT_RGI_INFO_HOLD               (2501583)
+# 84: TEXT_RGI_INFO_HOLD_SHORT         (2501584)
+# 85: TEXT_RGI_INFO_HOLD_LONG          (2501585)
+# 86: TEXT_RGI_INFO_HOLD_UNTIL_OK      (2501586)
+# 87: TEXT_RGI_INFO_HOLD_HINT          (2501587)
 # Every language of CM_TEXTS has its own list here: a language missing from this table used to
 # show these rows in English beside its translated ones (#126).
 CM_TEXTS_EXTRA = {
@@ -1756,6 +1765,15 @@ CM_TEXTS_EXTRA = {
         "Connect an iPhone via CarPlay to load its app list",
         "Allow Enhanced Integration on iPhone (Forget & re-pair CarPlay once)",
         "Select Refresh app list above to reload apps from iPhone",
+        "Default Route Info",
+        "Road Info",
+        "Arrival Time",
+        "What the cluster shows during guidance; press OK on the left steering-wheel roller to switch",
+        "Route Info Auto-Return",
+        "20 s",
+        "60 s",
+        "Until OK",
+        "How long the view picked with OK stays before the default returns",
     ],
     "de": [
         "Kabelloses CarPlay",
@@ -1812,6 +1830,15 @@ CM_TEXTS_EXTRA = {
         "iPhone \u00fcber CarPlay verbinden, um die App-Liste zu laden",
         "Erweiterte Integration am iPhone erlauben (CarPlay einmal entfernen & neu koppeln)",
         "Oben \u00abApp-Liste aktualisieren\u00bb w\u00e4hlen, um Apps vom iPhone zu laden",
+        "Standard-Routeninfo",
+        "Stra\u00dfeninfo",
+        "Ankunftszeit",
+        "Was das Kombiinstrument bei der Zielf\u00fchrung zeigt; OK an der linken Lenkradwalze schaltet um",
+        "Routeninfo-R\u00fcckkehr",
+        "20 s",
+        "60 s",
+        "Bis OK",
+        "Wie lange die mit OK gew\u00e4hlte Ansicht bleibt, bevor die Standardansicht zur\u00fcckkehrt",
     ],
     "ru": [
         "\u0411\u0435\u0441\u043f\u0440\u043e\u0432\u043e\u0434\u043d\u043e\u0439 CarPlay",
@@ -1868,6 +1895,15 @@ CM_TEXTS_EXTRA = {
         "\u041f\u043e\u0434\u043a\u043b\u044e\u0447\u0438\u0442\u0435 iPhone \u043f\u043e CarPlay \u0434\u043b\u044f \u0437\u0430\u0433\u0440\u0443\u0437\u043a\u0438 \u0441\u043f\u0438\u0441\u043a\u0430",
         "\u0420\u0430\u0437\u0440\u0435\u0448\u0438\u0442\u0435 \u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043d\u043d\u0443\u044e \u0438\u043d\u0442\u0435\u0433\u0440\u0430\u0446\u0438\u044e \u043d\u0430 iPhone (\u0437\u0430\u0431\u0443\u0434\u044c\u0442\u0435 \u0438 \u043f\u043e\u0434\u043a\u043b\u044e\u0447\u0438\u0442\u0435 CarPlay \u0437\u0430\u043d\u043e\u0432\u043e)",
         "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u00ab\u041e\u0431\u043d\u043e\u0432\u0438\u0442\u044c \u0441\u043f\u0438\u0441\u043e\u043a \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0439\u00bb \u0432\u044b\u0448\u0435 \u0434\u043b\u044f \u0437\u0430\u0433\u0440\u0443\u0437\u043a\u0438 \u0441 iPhone",
+        "\u0418\u043d\u0444\u043e \u043c\u0430\u0440\u0448\u0440\u0443\u0442\u0430 \u043f\u043e \u0443\u043c\u043e\u043b\u0447\u0430\u043d\u0438\u044e",
+        "\u0418\u043d\u0444\u043e \u043e \u0434\u043e\u0440\u043e\u0433\u0435",
+        "\u0412\u0440\u0435\u043c\u044f \u043f\u0440\u0438\u0431\u044b\u0442\u0438\u044f",
+        "\u0427\u0442\u043e \u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0435\u0442 \u043f\u0440\u0438\u0431\u043e\u0440\u043d\u0430\u044f \u043f\u0430\u043d\u0435\u043b\u044c \u043f\u0440\u0438 \u0432\u0435\u0434\u0435\u043d\u0438\u0438; OK \u043d\u0430 \u043b\u0435\u0432\u043e\u043c \u043a\u043e\u043b\u0451\u0441\u0438\u043a\u0435 \u0440\u0443\u043b\u044f \u043f\u0435\u0440\u0435\u043a\u043b\u044e\u0447\u0430\u0435\u0442",
+        "\u0412\u043e\u0437\u0432\u0440\u0430\u0442 \u0438\u043d\u0444\u043e \u043c\u0430\u0440\u0448\u0440\u0443\u0442\u0430",
+        "20 \u0441",
+        "60 \u0441",
+        "\u0414\u043e \u043d\u0430\u0436\u0430\u0442\u0438\u044f OK",
+        "\u0421\u043a\u043e\u043b\u044c\u043a\u043e \u0434\u0435\u0440\u0436\u0438\u0442\u0441\u044f \u0432\u0438\u0434, \u0432\u044b\u0431\u0440\u0430\u043d\u043d\u044b\u0439 \u043a\u043d\u043e\u043f\u043a\u043e\u0439 OK, \u0434\u043e \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u0430 \u043a \u0432\u0438\u0434\u0443 \u043f\u043e \u0443\u043c\u043e\u043b\u0447\u0430\u043d\u0438\u044e",
     ],
     "uk": [
         "\u0411\u0435\u0437\u0434\u0440\u043e\u0442\u043e\u0432\u0438\u0439 CarPlay",
@@ -1924,6 +1960,15 @@ CM_TEXTS_EXTRA = {
         "\u041f\u0456\u0434\u043a\u043b\u044e\u0447\u0456\u0442\u044c iPhone \u0447\u0435\u0440\u0435\u0437 CarPlay \u0434\u043b\u044f \u0437\u0430\u0432\u0430\u043d\u0442\u0430\u0436\u0435\u043d\u043d\u044f \u0441\u043f\u0438\u0441\u043a\u0443",
         "\u0414\u043e\u0437\u0432\u043e\u043b\u044c\u0442\u0435 \u0440\u043e\u0437\u0448\u0438\u0440\u0435\u043d\u0443 \u0456\u043d\u0442\u0435\u0433\u0440\u0430\u0446\u0456\u044e \u043d\u0430 iPhone (\u0437\u0430\u0431\u0443\u0434\u044c\u0442\u0435 \u0442\u0430 \u043f\u0456\u0434\u043a\u043b\u044e\u0447\u0456\u0442\u044c CarPlay \u0437\u0430\u043d\u043e\u0432\u043e)",
         "\u0412\u0438\u0431\u0435\u0440\u0456\u0442\u044c \u00ab\u041e\u043d\u043e\u0432\u0438\u0442\u0438 \u0441\u043f\u0438\u0441\u043e\u043a \u0434\u043e\u0434\u0430\u0442\u043a\u0456\u0432\u00bb \u0432\u0438\u0449\u0435 \u0434\u043b\u044f \u0437\u0430\u0432\u0430\u043d\u0442\u0430\u0436\u0435\u043d\u043d\u044f \u0437 iPhone",
+        "\u0406\u043d\u0444\u043e \u043c\u0430\u0440\u0448\u0440\u0443\u0442\u0443 \u0437\u0430 \u0437\u0430\u043c\u043e\u0432\u0447\u0443\u0432\u0430\u043d\u043d\u044f\u043c",
+        "\u0406\u043d\u0444\u043e \u043f\u0440\u043e \u0434\u043e\u0440\u043e\u0433\u0443",
+        "\u0427\u0430\u0441 \u043f\u0440\u0438\u0431\u0443\u0442\u0442\u044f",
+        "\u0429\u043e \u043f\u043e\u043a\u0430\u0437\u0443\u0454 \u043f\u0430\u043d\u0435\u043b\u044c \u043f\u0440\u0438\u043b\u0430\u0434\u0456\u0432 \u043f\u0456\u0434 \u0447\u0430\u0441 \u0432\u0435\u0434\u0435\u043d\u043d\u044f; OK \u043d\u0430 \u043b\u0456\u0432\u043e\u043c\u0443 \u043a\u043e\u043b\u0456\u0449\u0430\u0442\u043a\u0443 \u043a\u0435\u0440\u043c\u0430 \u043f\u0435\u0440\u0435\u043c\u0438\u043a\u0430\u0454",
+        "\u041f\u043e\u0432\u0435\u0440\u043d\u0435\u043d\u043d\u044f \u0456\u043d\u0444\u043e \u043c\u0430\u0440\u0448\u0440\u0443\u0442\u0443",
+        "20 \u0441",
+        "60 \u0441",
+        "\u0414\u043e \u043d\u0430\u0442\u0438\u0441\u043a\u0430\u043d\u043d\u044f OK",
+        "\u0421\u043a\u0456\u043b\u044c\u043a\u0438 \u0442\u0440\u0438\u043c\u0430\u0454\u0442\u044c\u0441\u044f \u0432\u0438\u0433\u043b\u044f\u0434, \u0432\u0438\u0431\u0440\u0430\u043d\u0438\u0439 \u043a\u043d\u043e\u043f\u043a\u043e\u044e OK, \u0434\u043e \u043f\u043e\u0432\u0435\u0440\u043d\u0435\u043d\u043d\u044f \u0432\u0438\u0433\u043b\u044f\u0434\u0443 \u0437\u0430 \u0437\u0430\u043c\u043e\u0432\u0447\u0443\u0432\u0430\u043d\u043d\u044f\u043c",
     ],
     "ar": [
         "CarPlay \u0644\u0627\u0633\u0644\u0643\u064a",
@@ -1980,6 +2025,15 @@ CM_TEXTS_EXTRA = {
         "\u0642\u0645 \u0628\u062a\u0648\u0635\u064a\u0644 iPhone \u0639\u0628\u0631 CarPlay \u0644\u062a\u062d\u0645\u064a\u0644 \u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u062a\u0637\u0628\u064a\u0642\u0627\u062a",
         "\u0627\u0633\u0645\u062d \u0628\u0627\u0644\u062a\u0643\u0627\u0645\u0644 \u0627\u0644\u0645\u062d\u0633\u0651\u0646 \u0639\u0644\u0649 iPhone (\u0627\u0646\u0633\u064e CarPlay \u0648\u0623\u0639\u062f \u0625\u0642\u0631\u0627\u0646\u0647 \u0645\u0631\u0629 \u0648\u0627\u062d\u062f\u0629)",
         "\u0627\u062e\u062a\u0631 \u00ab\u062a\u062d\u062f\u064a\u062b \u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u062a\u0637\u0628\u064a\u0642\u0627\u062a\u00bb \u0623\u0639\u0644\u0627\u0647 \u0644\u0625\u0639\u0627\u062f\u0629 \u0627\u0644\u062a\u062d\u0645\u064a\u0644 \u0645\u0646 iPhone",
+        "\u0645\u0639\u0644\u0648\u0645\u0627\u062a \u0627\u0644\u0645\u0633\u0627\u0631 \u0627\u0644\u0627\u0641\u062a\u0631\u0627\u0636\u064a\u0629",
+        "\u0645\u0639\u0644\u0648\u0645\u0627\u062a \u0627\u0644\u0637\u0631\u064a\u0642",
+        "\u0648\u0642\u062a \u0627\u0644\u0648\u0635\u0648\u0644",
+        "\u0645\u0627 \u062a\u0639\u0631\u0636\u0647 \u0644\u0648\u062d\u0629 \u0627\u0644\u0639\u062f\u0627\u062f\u0627\u062a \u0623\u062b\u0646\u0627\u0621 \u0627\u0644\u0625\u0631\u0634\u0627\u062f\u061b \u0627\u0636\u063a\u0637 OK \u0639\u0644\u0649 \u0627\u0644\u0628\u0643\u0631\u0629 \u0627\u0644\u064a\u0633\u0631\u0649 \u0641\u064a \u0627\u0644\u0645\u0642\u0648\u062f \u0644\u0644\u062a\u0628\u062f\u064a\u0644",
+        "\u0627\u0644\u0639\u0648\u062f\u0629 \u0627\u0644\u062a\u0644\u0642\u0627\u0626\u064a\u0629 \u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062a \u0627\u0644\u0645\u0633\u0627\u0631",
+        "20 \u062b",
+        "60 \u062b",
+        "\u062d\u062a\u0649 \u0627\u0644\u0636\u063a\u0637 \u0639\u0644\u0649 OK",
+        "\u0645\u062f\u0629 \u0628\u0642\u0627\u0621 \u0627\u0644\u0639\u0631\u0636 \u0627\u0644\u0645\u062e\u062a\u0627\u0631 \u0628\u0632\u0631 OK \u0642\u0628\u0644 \u0627\u0644\u0639\u0648\u062f\u0629 \u0625\u0644\u0649 \u0627\u0644\u0639\u0631\u0636 \u0627\u0644\u0627\u0641\u062a\u0631\u0627\u0636\u064a",
     ],
     "cs": [
         "Bezdr\u00e1tov\u00fd CarPlay",
@@ -2036,6 +2090,15 @@ CM_TEXTS_EXTRA = {
         "Pro na\u010dten\u00ed seznamu aplikac\u00ed p\u0159ipojte iPhone p\u0159es CarPlay",
         "Povolte Roz\u0161\u00ed\u0159enou integraci na iPhonu (jednou zapome\u0148te a znovu sp\u00e1rujte CarPlay)",
         "Vyberte v\u00fd\u0161e \u00abObnovit seznam aplikac\u00ed\u00bb pro na\u010dten\u00ed z iPhonu",
+        "V\u00fdchoz\u00ed info o trase",
+        "Info o silnici",
+        "\u010cas p\u0159\u00edjezdu",
+        "Co p\u0159\u00edstrojov\u00fd panel zobrazuje p\u0159i nav\u00e1d\u011bn\u00ed; p\u0159epnete tla\u010d\u00edtkem OK na lev\u00e9m v\u00e1le\u010dku volantu",
+        "N\u00e1vrat info o trase",
+        "20 s",
+        "60 s",
+        "Do stisku OK",
+        "Jak dlouho z\u016fstane zobrazen\u00ed zvolen\u00e9 tla\u010d\u00edtkem OK, ne\u017e se vr\u00e1t\u00ed v\u00fdchoz\u00ed",
     ],
     "da": [
         "Tr\u00e5dl\u00f8s CarPlay",
@@ -2092,6 +2155,15 @@ CM_TEXTS_EXTRA = {
         "Tilslut en iPhone via CarPlay for at indl\u00e6se applisten",
         "Tillad udvidet integration p\u00e5 iPhone (glem og par CarPlay \u00e9n gang igen)",
         "V\u00e6lg \u00abOpdater appliste\u00bb ovenfor for at indl\u00e6se apps fra iPhone",
+        "Standard ruteinfo",
+        "Vejinfo",
+        "Ankomsttid",
+        "Hvad instrumentpanelet viser under vejledning; tryk OK p\u00e5 venstre rullehjul p\u00e5 rattet for at skifte",
+        "Automatisk retur af ruteinfo",
+        "20 s",
+        "60 s",
+        "Indtil OK",
+        "Hvor l\u00e6nge visningen valgt med OK bliver, f\u00f8r standardvisningen vender tilbage",
     ],
     "el": [
         "\u0391\u03c3\u03cd\u03c1\u03bc\u03b1\u03c4\u03bf CarPlay",
@@ -2148,6 +2220,15 @@ CM_TEXTS_EXTRA = {
         "\u03a3\u03c5\u03bd\u03b4\u03ad\u03c3\u03c4\u03b5 \u03ad\u03bd\u03b1 iPhone \u03bc\u03ad\u03c3\u03c9 CarPlay \u03b3\u03b9\u03b1 \u03c6\u03cc\u03c1\u03c4\u03c9\u03c3\u03b7 \u03c4\u03b7\u03c2 \u03bb\u03af\u03c3\u03c4\u03b1\u03c2 \u03b5\u03c6\u03b1\u03c1\u03bc\u03bf\u03b3\u03ce\u03bd",
         "\u0395\u03c0\u03b9\u03c4\u03c1\u03ad\u03c8\u03c4\u03b5 \u03c4\u03b7\u03bd \u0395\u03ba\u03c4\u03b5\u03c4\u03b1\u03bc\u03ad\u03bd\u03b7 \u03b5\u03bd\u03c3\u03c9\u03bc\u03ac\u03c4\u03c9\u03c3\u03b7 \u03c3\u03c4\u03bf iPhone (\u03b4\u03b9\u03b1\u03b3\u03c1\u03ac\u03c8\u03c4\u03b5 \u03ba\u03b1\u03b9 \u03c3\u03c5\u03bd\u03b4\u03ad\u03c3\u03c4\u03b5 \u03be\u03b1\u03bd\u03ac \u03c4\u03bf CarPlay)",
         "\u0395\u03c0\u03b9\u03bb\u03ad\u03be\u03c4\u03b5 \u00ab\u0391\u03bd\u03b1\u03bd\u03ad\u03c9\u03c3\u03b7 \u03bb\u03af\u03c3\u03c4\u03b1\u03c2 \u03b5\u03c6\u03b1\u03c1\u03bc\u03bf\u03b3\u03ce\u03bd\u00bb \u03c0\u03b1\u03c1\u03b1\u03c0\u03ac\u03bd\u03c9 \u03b3\u03b9\u03b1 \u03c6\u03cc\u03c1\u03c4\u03c9\u03c3\u03b7 \u03b1\u03c0\u03cc \u03c4\u03bf iPhone",
+        "\u03a0\u03c1\u03bf\u03b5\u03c0\u03b9\u03bb\u03b5\u03b3\u03bc\u03ad\u03bd\u03b5\u03c2 \u03c0\u03bb\u03b7\u03c1\u03bf\u03c6\u03bf\u03c1\u03af\u03b5\u03c2 \u03b4\u03b9\u03b1\u03b4\u03c1\u03bf\u03bc\u03ae\u03c2",
+        "\u03a0\u03bb\u03b7\u03c1\u03bf\u03c6\u03bf\u03c1\u03af\u03b5\u03c2 \u03b4\u03c1\u03cc\u03bc\u03bf\u03c5",
+        "\u038f\u03c1\u03b1 \u03ac\u03c6\u03b9\u03be\u03b7\u03c2",
+        "\u03a4\u03b9 \u03b4\u03b5\u03af\u03c7\u03bd\u03b5\u03b9 \u03bf \u03c0\u03af\u03bd\u03b1\u03ba\u03b1\u03c2 \u03bf\u03c1\u03b3\u03ac\u03bd\u03c9\u03bd \u03ba\u03b1\u03c4\u03ac \u03c4\u03b7\u03bd \u03ba\u03b1\u03b8\u03bf\u03b4\u03ae\u03b3\u03b7\u03c3\u03b7\u00b7 \u03c0\u03b1\u03c4\u03ae\u03c3\u03c4\u03b5 OK \u03c3\u03c4\u03bf\u03bd \u03b1\u03c1\u03b9\u03c3\u03c4\u03b5\u03c1\u03cc \u03c4\u03c1\u03bf\u03c7\u03cc \u03c4\u03bf\u03c5 \u03c4\u03b9\u03bc\u03bf\u03bd\u03b9\u03bf\u03cd \u03b3\u03b9\u03b1 \u03b5\u03bd\u03b1\u03bb\u03bb\u03b1\u03b3\u03ae",
+        "\u0391\u03c5\u03c4\u03cc\u03bc\u03b1\u03c4\u03b7 \u03b5\u03c0\u03b1\u03bd\u03b1\u03c6\u03bf\u03c1\u03ac \u03c0\u03bb\u03b7\u03c1\u03bf\u03c6\u03bf\u03c1\u03b9\u03ce\u03bd",
+        "20 \u03b4",
+        "60 \u03b4",
+        "\u0388\u03c9\u03c2 \u03c4\u03bf OK",
+        "\u03a0\u03cc\u03c3\u03bf \u03c0\u03b1\u03c1\u03b1\u03bc\u03ad\u03bd\u03b5\u03b9 \u03b7 \u03c0\u03c1\u03bf\u03b2\u03bf\u03bb\u03ae \u03c0\u03bf\u03c5 \u03b5\u03c0\u03b9\u03bb\u03ad\u03c7\u03b8\u03b7\u03ba\u03b5 \u03bc\u03b5 OK \u03c0\u03c1\u03b9\u03bd \u03b5\u03c0\u03b1\u03bd\u03ad\u03bb\u03b8\u03b5\u03b9 \u03b7 \u03c0\u03c1\u03bf\u03b5\u03c0\u03b9\u03bb\u03bf\u03b3\u03ae",
     ],
     "es": [
         "CarPlay inal\u00e1mbrico",
@@ -2204,6 +2285,15 @@ CM_TEXTS_EXTRA = {
         "Conecta un iPhone por CarPlay para cargar su lista de apps",
         "Permite la integraci\u00f3n mejorada en el iPhone (olvida y vuelve a enlazar CarPlay)",
         "Selecciona \u00abActualizar lista de apps\u00bb arriba para recargar desde el iPhone",
+        "Info de ruta predeterminada",
+        "Info de la v\u00eda",
+        "Hora de llegada",
+        "Qu\u00e9 muestra el cuadro durante la gu\u00eda; pulsa OK en la ruleta izquierda del volante para cambiar",
+        "Retorno de info de ruta",
+        "20 s",
+        "60 s",
+        "Hasta pulsar OK",
+        "Cu\u00e1nto se mantiene la vista elegida con OK antes de volver a la predeterminada",
     ],
     "fi": [
         "Langaton CarPlay",
@@ -2260,6 +2350,15 @@ CM_TEXTS_EXTRA = {
         "Yhdist\u00e4 iPhone CarPlaylla ladataksesi sovellusluettelon",
         "Salli laajennettu integraatio iPhonessa (unohda ja yhdist\u00e4 CarPlay kerran uudelleen)",
         "Valitse yll\u00e4 \u00abP\u00e4ivit\u00e4 sovellusluettelo\u00bb ladataksesi sovellukset iPhonesta",
+        "Oletusreittitieto",
+        "Tietieto",
+        "Saapumisaika",
+        "Mit\u00e4 mittaristo n\u00e4ytt\u00e4\u00e4 opastuksen aikana; vaihda painamalla OK ohjauspy\u00f6r\u00e4n vasemmasta rullasta",
+        "Reittitiedon paluu",
+        "20 s",
+        "60 s",
+        "OK-painallukseen asti",
+        "Kuinka kauan OK-painikkeella valittu n\u00e4kym\u00e4 pysyy ennen oletusn\u00e4kym\u00e4\u00e4n paluuta",
     ],
     "fr": [
         "CarPlay sans fil",
@@ -2316,6 +2415,15 @@ CM_TEXTS_EXTRA = {
         "Connectez un iPhone via CarPlay pour charger sa liste d'apps",
         "Autorisez l'int\u00e9gration \u00e9tendue sur l'iPhone (oubliez et r\u00e9associez CarPlay une fois)",
         "S\u00e9lectionnez \u00abActualiser la liste d'apps\u00bb ci-dessus pour recharger depuis l'iPhone",
+        "Info itin\u00e9raire par d\u00e9faut",
+        "Info route",
+        "Heure d\u2019arriv\u00e9e",
+        "Ce qu\u2019affiche le combin\u00e9 pendant le guidage ; appuyez sur OK de la molette gauche du volant pour basculer",
+        "Retour auto de l\u2019info itin\u00e9raire",
+        "20 s",
+        "60 s",
+        "Jusqu\u2019\u00e0 OK",
+        "Dur\u00e9e d\u2019affichage de la vue choisie avec OK avant le retour \u00e0 la vue par d\u00e9faut",
     ],
     "hu": [
         "Vezet\u00e9k n\u00e9lk\u00fcli CarPlay",
@@ -2372,6 +2480,15 @@ CM_TEXTS_EXTRA = {
         "Csatlakoztasson iPhone-t CarPlay-en a lista bet\u00f6lt\u00e9s\u00e9hez",
         "Enged\u00e9lyezze a b\u0151v\u00edtett integr\u00e1ci\u00f3t az iPhone-on (t\u00f6r\u00f6lje \u00e9s p\u00e1ros\u00edtsa \u00fajra a CarPlayt)",
         "V\u00e1lassza fent az \u00abAlkalmaz\u00e1slista friss\u00edt\u00e9se\u00bb opci\u00f3t az iPhone-r\u00f3l val\u00f3 bet\u00f6lt\u00e9shez",
+        "Alap\u00e9rtelmezett \u00fatvonalinf\u00f3",
+        "\u00datinf\u00f3",
+        "\u00c9rkez\u00e9si id\u0151",
+        "Mit mutat a m\u0171szerfal \u00fatvonalvezet\u00e9s k\u00f6zben; v\u00e1lt\u00e1s a korm\u00e1ny bal g\u00f6rg\u0151j\u00e9n l\u00e9v\u0151 OK gombbal",
+        "\u00datvonalinf\u00f3 vissza\u00e1ll\u00e1sa",
+        "20 mp",
+        "60 mp",
+        "OK megnyom\u00e1s\u00e1ig",
+        "Mennyi ideig marad az OK gombbal v\u00e1lasztott n\u00e9zet, miel\u0151tt vissza\u00e1ll az alap\u00e9rtelmezett",
     ],
     "it": [
         "CarPlay wireless",
@@ -2428,6 +2545,15 @@ CM_TEXTS_EXTRA = {
         "Collega un iPhone tramite CarPlay per caricare l'elenco app",
         "Consenti integrazione avanzata su iPhone (dissocia e riassocia CarPlay una volta)",
         "Seleziona \u00abAggiorna elenco app\u00bb sopra per ricaricare dall'iPhone",
+        "Info percorso predefinita",
+        "Info strada",
+        "Orario di arrivo",
+        "Cosa mostra il quadro strumenti durante la guida; premi OK sulla rotella sinistra del volante per cambiare",
+        "Ritorno info percorso",
+        "20 s",
+        "60 s",
+        "Fino a OK",
+        "Quanto resta la vista scelta con OK prima di tornare a quella predefinita",
     ],
     "ja": [
         "\u30ef\u30a4\u30e4\u30ec\u30b9CarPlay",
@@ -2484,6 +2610,15 @@ CM_TEXTS_EXTRA = {
         "\u30a2\u30d7\u30ea\u4e00\u89a7\u3092\u8aad\u307f\u8fbc\u3080\u306b\u306f iPhone \u3092 CarPlay \u63a5\u7d9a\u3057\u3066\u304f\u3060\u3055\u3044",
         "iPhone \u3067\u62e1\u5f35\u9023\u643a\u3092\u8a31\u53ef\u3057\u3066\u304f\u3060\u3055\u3044\uff08CarPlay \u3092\u4e00\u5ea6\u524a\u9664\u3057\u3066\u518d\u30da\u30a2\u30ea\u30f3\u30b0\uff09",
         "\u4e0a\u306e\u300c\u30a2\u30d7\u30ea\u4e00\u89a7\u3092\u66f4\u65b0\u300d\u3092\u9078\u629e\u3057\u3066 iPhone \u304b\u3089\u518d\u8aad\u307f\u8fbc\u307f",
+        "\u30eb\u30fc\u30c8\u60c5\u5831\u306e\u521d\u671f\u8868\u793a",
+        "\u9053\u8def\u60c5\u5831",
+        "\u5230\u7740\u6642\u523b",
+        "\u6848\u5185\u4e2d\u306b\u30e1\u30fc\u30bf\u30fc\u306b\u8868\u793a\u3059\u308b\u5185\u5bb9\u3002\u30b9\u30c6\u30a2\u30ea\u30f3\u30b0\u5de6\u30ed\u30fc\u30e9\u30fc\u306eOK\u3067\u5207\u66ff",
+        "\u30eb\u30fc\u30c8\u60c5\u5831\u306e\u81ea\u52d5\u5fa9\u5e30",
+        "20\u79d2",
+        "60\u79d2",
+        "OK\u3092\u62bc\u3059\u307e\u3067",
+        "OK\u3067\u9078\u3093\u3060\u8868\u793a\u304c\u521d\u671f\u8868\u793a\u306b\u623b\u308b\u307e\u3067\u306e\u6642\u9593",
     ],
     "ms": [
         "CarPlay wayarles",
@@ -2540,6 +2675,15 @@ CM_TEXTS_EXTRA = {
         "Sambungkan iPhone melalui CarPlay untuk memuatkan senarai aplikasi",
         "Benarkan Integrasi Dipertingkat pada iPhone (lupa & gandingkan semula CarPlay sekali)",
         "Pilih \u00abSegar semula senarai aplikasi\u00bb di atas untuk memuat semula dari iPhone",
+        "Maklumat Laluan Lalai",
+        "Maklumat Jalan",
+        "Masa Ketibaan",
+        "Apa yang dipaparkan kluster semasa panduan; tekan OK pada roda kiri stereng untuk bertukar",
+        "Kembali Auto Maklumat Laluan",
+        "20 s",
+        "60 s",
+        "Hingga OK",
+        "Berapa lama paparan yang dipilih dengan OK kekal sebelum kembali ke lalai",
     ],
     "nb": [
         "Tr\u00e5dl\u00f8s CarPlay",
@@ -2596,6 +2740,15 @@ CM_TEXTS_EXTRA = {
         "Koble til en iPhone via CarPlay for \u00e5 laste applisten",
         "Tillat utvidet integrasjon p\u00e5 iPhone (glem og par CarPlay p\u00e5 nytt \u00e9n gang)",
         "Velg \u00abOppdater appliste\u00bb ovenfor for \u00e5 laste apper fra iPhone",
+        "Standard ruteinfo",
+        "Veiinfo",
+        "Ankomsttid",
+        "Hva instrumentpanelet viser under veiledning; trykk OK p\u00e5 venstre rullehjul p\u00e5 rattet for \u00e5 bytte",
+        "Automatisk retur av ruteinfo",
+        "20 s",
+        "60 s",
+        "Til OK",
+        "Hvor lenge visningen valgt med OK blir st\u00e5ende f\u00f8r standardvisningen kommer tilbake",
     ],
     "nl": [
         "Draadloze CarPlay",
@@ -2652,6 +2805,15 @@ CM_TEXTS_EXTRA = {
         "Sluit een iPhone via CarPlay aan om de applijst te laden",
         "Sta uitgebreide integratie toe op iPhone (vergeet en koppel CarPlay eenmaal opnieuw)",
         "Kies hierboven \u00abApp-lijst vernieuwen\u00bb om apps vanaf de iPhone te laden",
+        "Standaard route-info",
+        "Weginfo",
+        "Aankomsttijd",
+        "Wat het instrumentenpaneel toont tijdens begeleiding; druk op OK op het linker stuurwieltje om te wisselen",
+        "Automatisch terug route-info",
+        "20 s",
+        "60 s",
+        "Tot OK",
+        "Hoe lang de met OK gekozen weergave blijft voordat de standaard terugkeert",
     ],
     "pl": [
         "Bezprzewodowy CarPlay",
@@ -2708,6 +2870,15 @@ CM_TEXTS_EXTRA = {
         "Pod\u0142\u0105cz iPhone'a przez CarPlay, aby za\u0142adowa\u0107 list\u0119 aplikacji",
         "Zezw\u00f3l na rozszerzon\u0105 integracj\u0119 na iPhonie (usu\u0144 i sparuj CarPlay ponownie)",
         "Wybierz powy\u017cej \u00abOd\u015bwie\u017c list\u0119 aplikacji\u00bb, aby pobra\u0107 je z iPhone'a",
+        "Domy\u015blne info o trasie",
+        "Info o drodze",
+        "Czas przyjazdu",
+        "Co pokazuje zestaw wska\u017anik\u00f3w podczas prowadzenia; prze\u0142\u0105cz przyciskiem OK na lewym pokr\u0119tle kierownicy",
+        "Powr\u00f3t info o trasie",
+        "20 s",
+        "60 s",
+        "Do naci\u015bni\u0119cia OK",
+        "Jak d\u0142ugo widok wybrany przyciskiem OK pozostaje przed powrotem do domy\u015blnego",
     ],
     "pt": [
         "CarPlay sem fios",
@@ -2764,6 +2935,15 @@ CM_TEXTS_EXTRA = {
         "Ligue um iPhone via CarPlay para carregar a lista de apps",
         "Permita integra\u00e7\u00e3o avan\u00e7ada no iPhone (esque\u00e7a e volte a emparelhar o CarPlay)",
         "Selecione \u00abAtualizar lista de apps\u00bb acima para recarregar do iPhone",
+        "Info de rota padr\u00e3o",
+        "Info da via",
+        "Hora de chegada",
+        "O que o painel de instrumentos mostra durante a orienta\u00e7\u00e3o; prima OK no rolo esquerdo do volante para alternar",
+        "Retorno da info de rota",
+        "20 s",
+        "60 s",
+        "At\u00e9 premir OK",
+        "Quanto tempo a vista escolhida com OK permanece antes de voltar \u00e0 padr\u00e3o",
     ],
     "ro": [
         "CarPlay wireless",
@@ -2820,6 +3000,15 @@ CM_TEXTS_EXTRA = {
         "Conecteaz\u0103 un iPhone prin CarPlay pentru a \u00eenc\u0103rca lista de aplica\u021bii",
         "Permite integrarea avansat\u0103 pe iPhone (uit\u0103 \u0219i asociaz\u0103 din nou CarPlay o dat\u0103)",
         "Selecteaz\u0103 \u00abActualizeaz\u0103 lista de aplica\u021bii\u00bb mai sus pentru re\u00eenc\u0103rcare de pe iPhone",
+        "Info traseu implicite",
+        "Info drum",
+        "Ora sosirii",
+        "Ce afi\u0219eaz\u0103 bordul \u00een timpul ghid\u0103rii; ap\u0103sa\u021bi OK pe roti\u021ba st\u00e2ng\u0103 a volanului pentru a comuta",
+        "Revenire info traseu",
+        "20 s",
+        "60 s",
+        "P\u00e2n\u0103 la OK",
+        "C\u00e2t timp r\u0103m\u00e2ne vizualizarea aleas\u0103 cu OK \u00eenainte de revenirea la cea implicit\u0103",
     ],
     "sl": [
         "Brez\u017ei\u010dni CarPlay",
@@ -2876,6 +3065,15 @@ CM_TEXTS_EXTRA = {
         "Za nalaganje seznama aplikacij pove\u017eite iPhone prek CarPlaya",
         "Dovoli raz\u0161irjeno integracijo na iPhonu (enkrat pozabite in znova seznanite CarPlay)",
         "Zgoraj izberite \u00abOsve\u017ei seznam aplikacij\u00bb za ponovno nalaganje z iPhona",
+        "Privzete informacije o poti",
+        "Info o cesti",
+        "\u010cas prihoda",
+        "Kaj prikazuje armaturna plo\u0161\u010da med vodenjem; preklopite z OK na levem kolescu volana",
+        "Samodejna vrnitev informacij",
+        "20 s",
+        "60 s",
+        "Do pritiska OK",
+        "Kako dolgo ostane pogled, izbran z OK, preden se vrne privzeti",
     ],
     "sv": [
         "Tr\u00e5dl\u00f6s CarPlay",
@@ -2932,6 +3130,15 @@ CM_TEXTS_EXTRA = {
         "Anslut en iPhone via CarPlay f\u00f6r att l\u00e4sa in applistan",
         "Till\u00e5t ut\u00f6kad integration p\u00e5 iPhone (gl\u00f6m och parkoppla CarPlay en g\u00e5ng igen)",
         "V\u00e4lj \u00abUppdatera applista\u00bb ovan f\u00f6r att l\u00e4sa in appar fr\u00e5n iPhone",
+        "Standard ruttinfo",
+        "V\u00e4ginfo",
+        "Ankomsttid",
+        "Vad instrumentpanelen visar under v\u00e4gledning; tryck OK p\u00e5 v\u00e4nster rullhjul p\u00e5 ratten f\u00f6r att v\u00e4xla",
+        "Automatisk \u00e5terg\u00e5ng f\u00f6r ruttinfo",
+        "20 s",
+        "60 s",
+        "Tills OK",
+        "Hur l\u00e4nge vyn som valts med OK visas innan standardvyn \u00e5terkommer",
     ],
     "tr": [
         "Kablosuz CarPlay",
@@ -2988,6 +3195,15 @@ CM_TEXTS_EXTRA = {
         "Uygulama listesini y\u00fcklemek i\u00e7in CarPlay ile bir iPhone ba\u011flay\u0131n",
         "iPhone'da Geli\u015fmi\u015f Entegrasyona izin verin (CarPlay'i bir kez unutup yeniden e\u015fleyin)",
         "iPhone'dan y\u00fcklemek i\u00e7in yukar\u0131dan \u00abUygulama listesini yenile\u00bbyi se\u00e7in",
+        "Varsay\u0131lan Rota Bilgisi",
+        "Yol Bilgisi",
+        "Var\u0131\u015f Saati",
+        "Rehberlik s\u0131ras\u0131nda g\u00f6sterge panelinde g\u00f6sterilen bilgi; de\u011fi\u015ftirmek i\u00e7in direksiyonun sol makaras\u0131ndaki OK'a bas\u0131n",
+        "Rota Bilgisi Otomatik D\u00f6n\u00fc\u015f",
+        "20 sn",
+        "60 sn",
+        "OK'a bas\u0131lana kadar",
+        "OK ile se\u00e7ilen g\u00f6r\u00fcn\u00fcm\u00fcn varsay\u0131lana d\u00f6nmeden \u00f6nce ne kadar kalaca\u011f\u0131",
     ],
     "zh": [
         "\u65e0\u7ebf CarPlay",
@@ -3044,6 +3260,15 @@ CM_TEXTS_EXTRA = {
         "\u901a\u8fc7 CarPlay \u8fde\u63a5 iPhone \u4ee5\u52a0\u8f7d\u5e94\u7528\u5217\u8868",
         "\u8bf7\u5728 iPhone \u4e0a\u5141\u8bb8\u589e\u5f3a\u96c6\u6210\uff08\u5ffd\u7565\u5e76\u91cd\u65b0\u914d\u5bf9 CarPlay \u4e00\u6b21\uff09",
         "\u9009\u62e9\u4e0a\u65b9\u300c\u5237\u65b0\u5e94\u7528\u5217\u8868\u300d\u4ee5\u4ece iPhone \u91cd\u65b0\u52a0\u8f7d\u5e94\u7528",
+        "\u9ed8\u8ba4\u8def\u7ebf\u4fe1\u606f",
+        "\u9053\u8def\u4fe1\u606f",
+        "\u5230\u8fbe\u65f6\u95f4",
+        "\u5bfc\u822a\u65f6\u4eea\u8868\u663e\u793a\u7684\u5185\u5bb9\uff1b\u6309\u65b9\u5411\u76d8\u5de6\u4fa7\u6eda\u8f6e\u7684 OK \u5207\u6362",
+        "\u8def\u7ebf\u4fe1\u606f\u81ea\u52a8\u8fd4\u56de",
+        "20 \u79d2",
+        "60 \u79d2",
+        "\u76f4\u5230\u6309 OK",
+        "\u6309 OK \u9009\u62e9\u7684\u663e\u793a\u4fdd\u6301\u591a\u4e45\u540e\u8fd4\u56de\u9ed8\u8ba4\u663e\u793a",
     ],
     "zh_HK": [
         "\u7121\u7dda CarPlay",
@@ -3100,11 +3325,26 @@ CM_TEXTS_EXTRA = {
         "\u900f\u904e CarPlay \u9023\u63a5 iPhone \u4ee5\u8f09\u5165\u61c9\u7528\u7a0b\u5f0f\u6e05\u55ae",
         "\u8acb\u5728 iPhone \u5141\u8a31\u589e\u5f37\u6574\u5408\uff08\u5fd8\u8a18\u4e26\u91cd\u65b0\u914d\u5c0d CarPlay \u4e00\u6b21\uff09",
         "\u9078\u64c7\u4e0a\u65b9\u300c\u91cd\u65b0\u6574\u7406\u61c9\u7528\u7a0b\u5f0f\u6e05\u55ae\u300d\u4ee5\u5f9e iPhone \u91cd\u65b0\u8f09\u5165",
+        "\u9810\u8a2d\u8def\u7dda\u8cc7\u8a0a",
+        "\u9053\u8def\u8cc7\u8a0a",
+        "\u5230\u9054\u6642\u9593",
+        "\u5c0e\u822a\u6642\u5100\u9336\u986f\u793a\u7684\u5167\u5bb9\uff1b\u6309\u8eda\u76e4\u5de6\u5074\u6efe\u8f2a\u7684 OK \u5207\u63db",
+        "\u8def\u7dda\u8cc7\u8a0a\u81ea\u52d5\u8fd4\u56de",
+        "20 \u79d2",
+        "60 \u79d2",
+        "\u76f4\u81f3\u6309 OK",
+        "\u6309 OK \u9078\u64c7\u7684\u986f\u793a\u4fdd\u6301\u591a\u4e45\u5f8c\u8fd4\u56de\u9810\u8a2d\u986f\u793a",
     ],
 }
 
 CM_OUR_LABELS = tuple(v[0] for v in CM_TEXTS.values())
 SOUND_PROC_OUR_TEXTS = set(t for vals in SOUND_PROC_TEXTS.values() for t in vals)
+# Connectivity slots 79.. (1579..) joined our block after installs that ended at slot 1578.
+# Such an install of ours left them absent, so a text there that is not one of ours belongs
+# to someone else: that locale is skipped, as for the Tone slots above.
+CM_ADDED_SLOT = 79
+CM_ADDED_OUR_TEXTS = set(t for vals in CM_TEXTS_EXTRA.values()
+                         for t in vals[CM_ADDED_SLOT - len(CM_TEXTS["en"]):])
 
 def _lang(table, loc):
     if loc in table:
@@ -3161,6 +3401,9 @@ def _tone_added_foreign(have):
             bad.append(t)
     return bad
 
+def _cm_added_foreign(have):
+    return [t for t in have[CM_ADDED_SLOT:] if t and t not in CM_ADDED_OUR_TEXTS]
+
 def patch_table(n, loc, slot, want, our_labels, meta, raw, added_check=None, trim_max=None):
     m = meta[n][0]
     strs, flags = ldzip.d_unpack(ldzip.inflate(raw[n]) if m == 8 else raw[n])
@@ -3206,7 +3449,8 @@ def patch(zp):
             if gc: gc.collect()
         elif n.startswith(pre_cm) and n.endswith(".data"):
             loc = n[len(pre_cm):-len(".data")]
-            a, p, t = patch_table(n, loc, CM_SLOT, cm_texts(loc), CM_OUR_LABELS, meta, raw)
+            a, p, t = patch_table(n, loc, CM_SLOT, cm_texts(loc), CM_OUR_LABELS, meta, raw,
+                                  _cm_added_foreign)
             added += a; present += p; taken += t
             if gc: gc.collect()
     if added + present + taken == 0:
