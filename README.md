@@ -57,7 +57,7 @@ Enable wireless and USB independently in **CarPlay settings → Connection**. In
 </p>
 
 - **Cluster map (up to 30 fps).** Shows the CarPlay map even without an active route across Classic, Sport and expanded layouts (**VIEW** switches layout; the steering-wheel roller zooms). Apple Maps can show a separate driving view on the cluster while you use the centre screen. Measured at **29.64 fps** average in a wired car test ([measurements](docs/altscreen-and-video/WIRED_PERFORMANCE_2026-10-21.md)).
-- **Turn-by-turn directions & HUD.** Displays 3D turn arrows, roundabout exits, lane guidance and a filling distance bar in the cluster and on the windshield HUD where equipped. Long road names scroll; press **OK** on the left steering-wheel roller to toggle road info vs. arrival time / time remaining.
+- **Turn-by-turn directions & HUD.** Displays 3D turn arrows, roundabout exits, lane guidance and a filling distance bar in the cluster and on the windshield HUD where equipped. Long road names scroll; press **OK** on the left steering-wheel roller to toggle road info vs. arrival time / time remaining. The view picked with OK returns to the default after 20 s; the default view and that hold (20 s / 60 s / Until OK) are in [CarPlay settings](#cluster--navigation).
 - **Album art.** Shows the current CarPlay track cover on the Virtual Cockpit media tab.
 
 <p align="center">
@@ -362,6 +362,8 @@ Both settings require an external amplifier and active audio processing. [Sound 
 | **Map Cards during Guidance** — Hidden / Shown | Shows or hides the phone's turn cards alongside the car's own arrows. Available with **Maps on Cluster** and **Route Guidance**. |
 | **Guidance Maneuver Preview** — Always next maneuver / Follow road when far / Hidden | Controls whether distant turns show immediately, as a straight-ahead arrow, or stay hidden until near (status bar text and left steering-wheel roller keep working). Available with **Route Guidance**. |
 | **Preview Timing** — Early / Medium / Late | Distance threshold before a turn switches to the maneuver: Early (1500 m city / 3000 m highway), Medium (750 m / 2000 m) or Late (350 m / 1600 m). Available with **Follow road when far** or **Hidden**. |
+| **Default Route Info** — Road Info / Arrival Time | What the cluster status line shows when guidance starts, after **VIEW** and when the hold below runs out. **OK** on the left steering-wheel roller switches to the other one. Available with **Route Guidance**. |
+| **Route Info Auto-Return** — 20 s / 60 s / Until OK | How long the view picked with **OK** stays before the default comes back; **Until OK** keeps it until you press **OK** again. Available with **Route Guidance**. |
 
 ### Controls
 

@@ -104,6 +104,8 @@ valid queued state. See [Input commands](../altscreen-and-video/ALTSCREEN_INPUT_
 | 1019–1025 | `key_action[0..5]`, `key_hold` | Console button assignments (`MENU`, `NAV`, `MEDIA`, `TEL`, `RADIO`) and **Hold Key for Car Function** |
 | 1026 | `rgi_far_timing` | 0 Early (1500/3000 m), 1 Medium (750/2000 m), 2 Late (350/1600 m); Java route-guidance policy |
 | 1028–1034 | `SoundProcessingProfiles` | Per-source Sound processing profiles (`1028` General surround, `1029` General 3D, `1030` CP 2.0 surround, `1031` CP 2.0 height/3D, `1032` CP 5.1 surround, `1033` CP 5.1 height/3D, `1034` CP 5.1.2 height level; `1027` reserved) |
+| 1035 | `rgi_info_view` | 0 Road Info, 1 Arrival Time; route-info phase at guidance start, VIEW and auto-return (Java route-guidance policy) |
+| 1036 | `rgi_info_hold` | 0 20 s, 1 60 s, 2 Until OK; how long the phase picked with OK stays (Java route-guidance policy) |
 
 `CMD_ALT_CFG 0x011B` is **three bytes**: `[enable, url_mode, layout]`; the native handler rejects payloads shorter than three bytes. RGI policy also invokes Java module callbacks; do not invent a separate native command for it. `spa_settings_reload()` restores audio boot values, while AltScreen reads its own fields. See [current audio controls](../audio/STEREO_TO_5_1_UPMIX.md#mmi-level), [CarPlaySettingsUi.java](../../java_patch/com/luka/carplay/connectivity/CarPlaySettingsUi.java), [SoundProcessingProfiles.java](../../java_patch/com/luka/carplay/tone/SoundProcessingProfiles.java) and `cfg_on_cmd` in [altscreen_hook.c](../../hook/altscreen/altscreen_hook.c). **[code]**
 

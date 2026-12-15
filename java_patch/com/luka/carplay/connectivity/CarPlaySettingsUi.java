@@ -10,6 +10,8 @@
  *   7. Turn Preview       (3-choice: Always next turn | Straight arrow when far | Hidden -> KEY_RGI_FAR 1006, rgi_far=0|1|2)
  *   8. Preview Timing     (3-choice: Early | Medium | Late -> KEY_RGI_FAR_TIMING 1026, rgi_far_timing=0|1|2)
  *   8. Cockpit Turn Card  (2-choice: Always visible | Auto-hide when far -> KEY_RGI_VC 1007, rgi_vc=0|1)
+ *   9. Default Route Info (2-choice: Road Info | Arrival Time -> KEY_RGI_INFO_VIEW 1035, rgi_info_view=0|1)
+ *  10. Route Info Auto-Return (3-choice: 20 s | 60 s | Until OK -> KEY_RGI_INFO_HOLD 1036, rgi_info_hold=0|1|2)
  * Each row carries a native MMI Infoline hint shown on focus.
  *
  * Stored in the stock HMI persistence (IStorageAccess, namespace 1009) and flushed
@@ -95,6 +97,9 @@ public final class CarPlaySettingsUi {
     private static final int KEY_KEY_ACTION_BASE  = 1019;
     private static final int KEY_KEY_HOLD         = 1025;
     private static final int KEY_RGI_FAR_TIMING   = 1026;
+    /* 1027 reserved; 1028..1034 belong to SoundProcessingProfiles (same namespace). */
+    private static final int KEY_RGI_INFO_VIEW    = 1035;
+    private static final int KEY_RGI_INFO_HOLD    = 1036;
 
     public static final int LEVEL_OFF = 0;
     public static final int LEVEL_NORMAL = 1;
@@ -133,6 +138,17 @@ public final class CarPlaySettingsUi {
     public static final int RGI_FAR_TIMING_MEDIUM = 1;
     public static final int RGI_FAR_TIMING_LATE = 2;
     public static final int RGI_FAR_TIMING_DEFAULT = RGI_FAR_TIMING_MEDIUM;
+
+    /* What the cluster status line shows during guidance; OK on the left roller switches. */
+    public static final int RGI_INFO_VIEW_ROAD = 0;
+    public static final int RGI_INFO_VIEW_ARRIVAL = 1;
+    public static final int RGI_INFO_VIEW_DEFAULT = RGI_INFO_VIEW_ROAD;
+
+    /* How long the view picked with OK stays before the default returns. */
+    public static final int RGI_INFO_HOLD_SHORT = 0;      // 20 s
+    public static final int RGI_INFO_HOLD_LONG = 1;       // 60 s
+    public static final int RGI_INFO_HOLD_UNTIL_OK = 2;   // until OK is pressed again
+    public static final int RGI_INFO_HOLD_DEFAULT = RGI_INFO_HOLD_SHORT;
 
     public static final int WIRELESS_CARPLAY_DEFAULT = 1;
     public static final int USB_CARPLAY_DEFAULT      = 1;
@@ -177,6 +193,8 @@ public final class CarPlaySettingsUi {
     public static final int MODEL_KEY_ACTION_BASE  = 2500516;     // module 25, index 516..521
     public static final int MODEL_KEY_HOLD         = 2500522;     // module 25, index 522
     public static final int MODEL_RGI_FAR_TIMING   = 2500523;     // module 25, index 523
+    public static final int MODEL_RGI_INFO_VIEW    = 2500524;     // module 25, index 524
+    public static final int MODEL_RGI_INFO_HOLD    = 2500525;     // module 25, index 525
 
     private static final int INDEX_SPATIAL          = MODEL_SPATIAL % 100000;
     private static final int INDEX_UPMIX            = MODEL_UPMIX % 100000;
@@ -193,6 +211,8 @@ public final class CarPlaySettingsUi {
     private static final int INDEX_KEY_ACTION_BASE  = MODEL_KEY_ACTION_BASE % 100000;
     private static final int INDEX_KEY_HOLD         = MODEL_KEY_HOLD % 100000;
     private static final int INDEX_RGI_FAR_TIMING   = MODEL_RGI_FAR_TIMING % 100000;
+    private static final int INDEX_RGI_INFO_VIEW    = MODEL_RGI_INFO_VIEW % 100000;
+    private static final int INDEX_RGI_INFO_HOLD    = MODEL_RGI_INFO_HOLD % 100000;
 
     private static final int DRAWER_CM_OPT        = 2500001;
     private static final int SCREEN_ABOUT_CARPLAY = 2500140;
@@ -216,12 +236,14 @@ public final class CarPlaySettingsUi {
     private static final int INTERNAL_ID_KEY_HOLD         = 2509946;
     private static final int INTERNAL_ID_RGI_FAR_TIMING   = 2509947;
     private static final int INTERNAL_ID_FAV_BUTTONS      = 2509948;
+    private static final int INTERNAL_ID_RGI_INFO_VIEW    = 2509949;
+    private static final int INTERNAL_ID_RGI_INFO_HOLD    = 2509950;
     private static final int INTERNAL_ID_SEC_CONNECTION   = 2509930;
     private static final int INTERNAL_ID_SEC_AUDIO        = 2509931;
     private static final int INTERNAL_ID_SEC_CLUSTER      = 2509932;
     private static final int INTERNAL_ID_SEC_CONTROLS     = 2509933;
 
-    // HMIConnectivityEvoHigh string table slots 1500..1578 (text ids 2501500..2501578)
+    // HMIConnectivityEvoHigh string table slots 1500..1587 (text ids 2501500..2501587)
     public static final int TEXT_TITLE                  = 2501500;
     public static final int TEXT_SPATIAL                = 2501501;
     public static final int TEXT_SPATIAL_HINT           = 2501502;
@@ -301,7 +323,16 @@ public final class CarPlaySettingsUi {
     public static final int TEXT_FAV_EMPTY_DISCONNECTED_HINT  = 2501576;
     public static final int TEXT_FAV_EMPTY_ENHANCED_HINT      = 2501577;
     public static final int TEXT_FAV_EMPTY_REFRESH_HINT       = 2501578;
-    private static final int TEXT_LAST                        = TEXT_FAV_EMPTY_REFRESH_HINT;
+    public static final int TEXT_RGI_INFO_VIEW                = 2501579;
+    public static final int TEXT_RGI_INFO_VIEW_ROAD           = 2501580;
+    public static final int TEXT_RGI_INFO_VIEW_ARRIVAL        = 2501581;
+    public static final int TEXT_RGI_INFO_VIEW_HINT           = 2501582;
+    public static final int TEXT_RGI_INFO_HOLD                = 2501583;
+    public static final int TEXT_RGI_INFO_HOLD_SHORT          = 2501584;
+    public static final int TEXT_RGI_INFO_HOLD_LONG           = 2501585;
+    public static final int TEXT_RGI_INFO_HOLD_UNTIL_OK       = 2501586;
+    public static final int TEXT_RGI_INFO_HOLD_HINT           = 2501587;
+    private static final int TEXT_LAST                        = TEXT_RGI_INFO_HOLD_HINT;
 
     /* Rows and choices in ConsoleKeyCarPlay.KEY_* / ACTION_* order; Off shares the UpMix text. */
     private static final int[] KEY_LABEL_TEXTS = new int[]{
@@ -389,7 +420,16 @@ public final class CarPlaySettingsUi {
         "No CarPlay apps available",
         "Connect an iPhone via CarPlay to load its app list",
         "Allow Enhanced Integration on iPhone (Forget & re-pair CarPlay once)",
-        "Select Refresh app list above to reload apps from iPhone"
+        "Select Refresh app list above to reload apps from iPhone",
+        "Default Route Info",
+        "Road Info",
+        "Arrival Time",
+        "What the cluster shows during guidance; press OK on the left steering-wheel roller to switch",
+        "Route Info Auto-Return",
+        "20 s",
+        "60 s",
+        "Until OK",
+        "How long the view picked with OK stays before the default returns"
     };
 
     private static final int[] SUBMENU_BITMAPS = new int[]{39, 39, 39, 39};
@@ -405,6 +445,8 @@ public final class CarPlaySettingsUi {
     private static volatile ChoiceModel rgiEnabledModel;
     private static volatile ChoiceModel rgiFarModel;
     private static volatile ChoiceModel rgiFarTimingModel;
+    private static volatile ChoiceModel rgiInfoViewModel;
+    private static volatile ChoiceModel rgiInfoHoldModel;
     private static volatile ChoiceModel wirelessCarPlayModel;
     private static volatile ChoiceModel usbCarPlayModel;
     private static volatile ChoiceModel touchpadModeModel;
@@ -419,6 +461,8 @@ public final class CarPlaySettingsUi {
     private static volatile MenuItemController altUrlMenuItem;
     private static volatile MenuItemController rgiFarMenuItem;
     private static volatile MenuItemController rgiFarTimingMenuItem;
+    private static volatile MenuItemController rgiInfoViewMenuItem;
+    private static volatile MenuItemController rgiInfoHoldMenuItem;
     private static volatile MenuItemController wifiInternetMenuItem;
     private static volatile MenuItemController cursorSpeedMenuItem;
     private static volatile MenuItemController keyHoldMenuItem;
@@ -431,6 +475,8 @@ public final class CarPlaySettingsUi {
     private static volatile int pendingRgiEnabled      = RGI_ENABLED_DEFAULT;
     private static volatile int pendingRgiFar          = RGI_FAR_DEFAULT;
     private static volatile int pendingRgiFarTiming    = RGI_FAR_TIMING_DEFAULT;
+    private static volatile int pendingRgiInfoView     = RGI_INFO_VIEW_DEFAULT;
+    private static volatile int pendingRgiInfoHold     = RGI_INFO_HOLD_DEFAULT;
     private static volatile int pendingWirelessCarPlay = WIRELESS_CARPLAY_DEFAULT;
     private static volatile int pendingUsbCarPlay      = USB_CARPLAY_DEFAULT;
     private static volatile int pendingTouchpadMode    = TOUCHPAD_MODE_DEFAULT;
@@ -446,6 +492,8 @@ public final class CarPlaySettingsUi {
     private static volatile int currentRgiEnabled      = RGI_ENABLED_DEFAULT;
     private static volatile int currentRgiFar          = RGI_FAR_DEFAULT;
     private static volatile int currentRgiFarTiming    = RGI_FAR_TIMING_DEFAULT;
+    private static volatile int currentRgiInfoView     = RGI_INFO_VIEW_DEFAULT;
+    private static volatile int currentRgiInfoHold     = RGI_INFO_HOLD_DEFAULT;
     private static volatile int currentWirelessCarPlay = WIRELESS_CARPLAY_DEFAULT;
     private static volatile int currentUsbCarPlay      = USB_CARPLAY_DEFAULT;
     private static volatile int currentTouchpadMode    = TOUCHPAD_MODE_DEFAULT;
@@ -629,6 +677,16 @@ public final class CarPlaySettingsUi {
         return currentRgiFarTiming;
     }
 
+    /** Default Route Info: RGI_INFO_VIEW_ROAD or RGI_INFO_VIEW_ARRIVAL. */
+    public static int getRgiInfoView() {
+        return currentRgiInfoView;
+    }
+
+    /** Route Info Auto-Return: RGI_INFO_HOLD_SHORT (20 s), _LONG (60 s) or _UNTIL_OK. */
+    public static int getRgiInfoHold() {
+        return currentRgiInfoHold;
+    }
+
     public static boolean isWirelessCarPlayEnabled() {
         return currentWirelessCarPlay != 0;
     }
@@ -738,6 +796,8 @@ public final class CarPlaySettingsUi {
                 FlushValuesDict.register(NAMESPACE, KEY_RGI_ENABLED);
                 FlushValuesDict.register(NAMESPACE, KEY_RGI_FAR);
                 FlushValuesDict.register(NAMESPACE, KEY_RGI_FAR_TIMING);
+                FlushValuesDict.register(NAMESPACE, KEY_RGI_INFO_VIEW);
+                FlushValuesDict.register(NAMESPACE, KEY_RGI_INFO_HOLD);
                 FlushValuesDict.register(NAMESPACE, KEY_SOUND_PROCESSING);
                 FlushValuesDict.register(NAMESPACE, KEY_WIRELESS_CARPLAY);
                 FlushValuesDict.register(NAMESPACE, KEY_USB_CARPLAY);
@@ -773,6 +833,10 @@ public final class CarPlaySettingsUi {
             currentRgiEnabled = readBounded(KEY_RGI_ENABLED, RGI_ENABLED_DEFAULT, 0, 1);
             currentRgiFar = readBounded(KEY_RGI_FAR, RGI_FAR_DEFAULT, 0, 2);
             currentRgiFarTiming = readBounded(KEY_RGI_FAR_TIMING, RGI_FAR_TIMING_DEFAULT, 0, 2);
+            currentRgiInfoView = readBounded(KEY_RGI_INFO_VIEW, RGI_INFO_VIEW_DEFAULT,
+                RGI_INFO_VIEW_ROAD, RGI_INFO_VIEW_ARRIVAL);
+            currentRgiInfoHold = readBounded(KEY_RGI_INFO_HOLD, RGI_INFO_HOLD_DEFAULT,
+                RGI_INFO_HOLD_SHORT, RGI_INFO_HOLD_UNTIL_OK);
             currentWirelessCarPlay = readBounded(KEY_WIRELESS_CARPLAY, WIRELESS_CARPLAY_DEFAULT, 0, 1);
             currentUsbCarPlay = readBounded(KEY_USB_CARPLAY, USB_CARPLAY_DEFAULT, 0, 1);
             currentTouchpadMode = readBounded(KEY_TOUCHPAD_MODE, TOUCHPAD_MODE_DEFAULT, 0, 1);
@@ -799,6 +863,8 @@ public final class CarPlaySettingsUi {
             showRgiEnabled(currentRgiEnabled);
             showRgiFar(currentRgiFar);
             showRgiFarTiming(currentRgiFarTiming);
+            showRgiInfoView(currentRgiInfoView);
+            showRgiInfoHold(currentRgiInfoHold);
             showWirelessCarPlay(currentWirelessCarPlay);
             showUsbCarPlay(currentUsbCarPlay);
             showTouchpadMode(currentTouchpadMode);
@@ -821,6 +887,7 @@ public final class CarPlaySettingsUi {
                 + "), spatial=" + currentSpatial + ", altscreen=" + currentAltScreen
                 + ", alt_url=" + currentAltUrl + ", alt_layout=" + currentAltLayout
                 + ", rgi=" + currentRgiEnabled + ", rgi_far=" + currentRgiFar
+                + ", rgi_info_view=" + currentRgiInfoView + ", rgi_info_hold=" + currentRgiInfoHold
                 + ", keys=" + formatKeyActions(keyActions) + ", key_hold=" + currentKeyHold
                 + ", touchpad_mode=" + (currentTouchpadMode == TOUCHPAD_MODE_CURSOR ? "cursor" : "dpad")
                 + ", cursor_speed=" + currentCursorSpeed);
@@ -925,6 +992,24 @@ public final class CarPlaySettingsUi {
         storeKey(KEY_RGI_FAR_TIMING, timing);
         RouteGuidance.onRgiSettingsChanged();
         Log.i(TAG, "selected rgi_far_timing " + timing);
+    }
+
+    /** The user picked Default Route Info (0=Road Info, 1=Arrival Time). Applies to the running route. */
+    public static void selectRgiInfoView(int view) {
+        if (view != RGI_INFO_VIEW_ROAD && view != RGI_INFO_VIEW_ARRIVAL) return;
+        currentRgiInfoView = view;
+        storeKey(KEY_RGI_INFO_VIEW, view);
+        RouteGuidance.onRgiInfoSettingsChanged(true);
+        Log.i(TAG, "selected rgi_info_view " + view);
+    }
+
+    /** The user picked Route Info Auto-Return (0=20 s, 1=60 s, 2=Until OK). */
+    public static void selectRgiInfoHold(int hold) {
+        if (hold < RGI_INFO_HOLD_SHORT || hold > RGI_INFO_HOLD_UNTIL_OK) return;
+        currentRgiInfoHold = hold;
+        storeKey(KEY_RGI_INFO_HOLD, hold);
+        RouteGuidance.onRgiInfoSettingsChanged(false);
+        Log.i(TAG, "selected rgi_info_hold " + hold);
     }
 
     public static void selectWirelessCarPlay(int enable) {
@@ -1033,6 +1118,10 @@ public final class CarPlaySettingsUi {
             if (farItem != null) farItem.setEnabled(rgiOn);
             MenuItemController timingItem = rgiFarTimingMenuItem;
             if (timingItem != null) timingItem.setEnabled(rgiOn && currentRgiFar != RGI_FAR_NEXT);
+            MenuItemController infoViewItem = rgiInfoViewMenuItem;
+            if (infoViewItem != null) infoViewItem.setEnabled(rgiOn);
+            MenuItemController infoHoldItem = rgiInfoHoldMenuItem;
+            if (infoHoldItem != null) infoHoldItem.setEnabled(rgiOn);
             MenuItemController speedItem = cursorSpeedMenuItem;
             if (speedItem != null) speedItem.setEnabled(currentTouchpadMode == TOUCHPAD_MODE_CURSOR);
             MenuItemController holdItem = keyHoldMenuItem;
@@ -1251,6 +1340,25 @@ public final class CarPlaySettingsUi {
         } catch (Throwable t) { /* UI mirror only */ }
     }
 
+    public static void showRgiInfoView(int view) {
+        try {
+            int v = (view == RGI_INFO_VIEW_ARRIVAL) ? RGI_INFO_VIEW_ARRIVAL : RGI_INFO_VIEW_ROAD;
+            pendingRgiInfoView = v;
+            ChoiceModel m = rgiInfoViewModel;
+            if (m != null) m.setValue(v);
+        } catch (Throwable t) { /* UI mirror only */ }
+    }
+
+    public static void showRgiInfoHold(int hold) {
+        try {
+            int v = (hold < RGI_INFO_HOLD_SHORT || hold > RGI_INFO_HOLD_UNTIL_OK)
+                ? RGI_INFO_HOLD_DEFAULT : hold;
+            pendingRgiInfoHold = v;
+            ChoiceModel m = rgiInfoHoldModel;
+            if (m != null) m.setValue(v);
+        } catch (Throwable t) { /* UI mirror only */ }
+    }
+
     public static void showWirelessCarPlay(int enable) {
         try {
             int v = enable != 0 ? 1 : 0;
@@ -1317,6 +1425,7 @@ public final class CarPlaySettingsUi {
         private static final int[] EXTRA_MODELS = new int[]{
             MODEL_SPATIAL, MODEL_UPMIX, MODEL_ALTSCREEN, MODEL_ALT_URL,
             MODEL_ALT_LAYOUT, MODEL_RGI_ENABLED, MODEL_RGI_FAR, MODEL_RGI_FAR_TIMING,
+            MODEL_RGI_INFO_VIEW, MODEL_RGI_INFO_HOLD,
             MODEL_WIRELESS_CARPLAY, MODEL_USB_CARPLAY,
             MODEL_TOUCHPAD_MODE, MODEL_WIFI_INTERNET, MODEL_CURSOR_SPEED,
             MODEL_KEY_ACTION_BASE, MODEL_KEY_ACTION_BASE + 1, MODEL_KEY_ACTION_BASE + 2,
@@ -1325,7 +1434,7 @@ public final class CarPlaySettingsUi {
         };
 
         Bank() {
-            int need = INDEX_RGI_FAR_TIMING + 1;
+            int need = INDEX_RGI_INFO_HOLD + 1;
             if (this.models.length < need) {
                 HMIModel[] grown = new HMIModel[need];
                 System.arraycopy(this.models, 0, grown, 0, this.models.length);
@@ -1477,6 +1586,41 @@ public final class CarPlaySettingsUi {
                 m.setValue(pendingRgiFarTiming);
                 this.models[i] = m;
                 rgiFarTimingModel = m;
+                return;
+            }
+            if (i == INDEX_RGI_INFO_VIEW) {
+                if (this.models[i] != null) return;
+                final ChoiceModel m = new ChoiceModel(MODEL_RGI_INFO_VIEW);
+                m.setChoiceListener(new DefaultChoiceListener() {
+                    public void itemSelected(int id, int value, int unused, int terminal) {
+                        try {
+                            int v = (value == RGI_INFO_VIEW_ARRIVAL) ? RGI_INFO_VIEW_ARRIVAL : RGI_INFO_VIEW_ROAD;
+                            m.setValue(v);
+                            selectRgiInfoView(v);
+                        } catch (Throwable t) { /* never into the HMI thread */ }
+                    }
+                });
+                m.setValue(pendingRgiInfoView);
+                this.models[i] = m;
+                rgiInfoViewModel = m;
+                return;
+            }
+            if (i == INDEX_RGI_INFO_HOLD) {
+                if (this.models[i] != null) return;
+                final ChoiceModel m = new ChoiceModel(MODEL_RGI_INFO_HOLD);
+                m.setChoiceListener(new DefaultChoiceListener() {
+                    public void itemSelected(int id, int value, int unused, int terminal) {
+                        try {
+                            int v = (value < RGI_INFO_HOLD_SHORT || value > RGI_INFO_HOLD_UNTIL_OK)
+                                ? RGI_INFO_HOLD_DEFAULT : value;
+                            m.setValue(v);
+                            selectRgiInfoHold(v);
+                        } catch (Throwable t) { /* never into the HMI thread */ }
+                    }
+                });
+                m.setValue(pendingRgiInfoHold);
+                this.models[i] = m;
+                rgiInfoHoldModel = m;
                 return;
             }
             if (i == INDEX_WIRELESS_CARPLAY) {
@@ -2127,6 +2271,21 @@ public final class CarPlaySettingsUi {
             registerScreenView(screen, MODEL_RGI_FAR_TIMING, rgiFarTimingItem);
             menu.addWithPosition(rgiFarTimingItem, pos++);
             rgiFarTimingMenuItem = rgiFarTimingItem;
+
+            MenuItemController rgiInfoViewItem = createComboItem(terminal, MODEL_RGI_INFO_VIEW,
+                TEXT_RGI_INFO_VIEW, new int[]{TEXT_RGI_INFO_VIEW_ROAD, TEXT_RGI_INFO_VIEW_ARRIVAL},
+                TEXT_RGI_INFO_VIEW_HINT, INTERNAL_ID_RGI_INFO_VIEW);
+            registerScreenView(screen, MODEL_RGI_INFO_VIEW, rgiInfoViewItem);
+            menu.addWithPosition(rgiInfoViewItem, pos++);
+            rgiInfoViewMenuItem = rgiInfoViewItem;
+
+            MenuItemController rgiInfoHoldItem = createComboItem(terminal, MODEL_RGI_INFO_HOLD,
+                TEXT_RGI_INFO_HOLD, new int[]{
+                    TEXT_RGI_INFO_HOLD_SHORT, TEXT_RGI_INFO_HOLD_LONG, TEXT_RGI_INFO_HOLD_UNTIL_OK
+                }, TEXT_RGI_INFO_HOLD_HINT, INTERNAL_ID_RGI_INFO_HOLD);
+            registerScreenView(screen, MODEL_RGI_INFO_HOLD, rgiInfoHoldItem);
+            menu.addWithPosition(rgiInfoHoldItem, pos++);
+            rgiInfoHoldMenuItem = rgiInfoHoldItem;
 
             // --- Section 4: Controls ---
             menu.addWithPosition(createSectionHeaderItem(terminal, TEXT_SECTION_CONTROLS,
