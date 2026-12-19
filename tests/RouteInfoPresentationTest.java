@@ -241,6 +241,52 @@ public final class RouteInfoPresentationTest {
         set(BAPBridge.class, bridge, "lastEtaSeconds", Long.valueOf(1));
         equal("past ETA clamps at zero", "\u25CC 0 min", render(bridge, output, state, true, 1).position);
 
+        /* Distance left joins the full summary as the stock navigation formats it; beside it,
+         * times past the hour shorten to "1:05 h" so the usual line fits without scrolling. */
+        int savedUnit = de.audi.atip.metrics.Distance.getSystemUnit();
+        de.audi.atip.metrics.Distance.setSystemUnit(de.audi.atip.metrics.Distance.KM);
+        set(BAPBridge.class, bridge, "lastEtaSeconds", Long.valueOf(-1));
+        set(BAPBridge.class, bridge, "lastTimeRemainingSeconds", Long.valueOf(3900));
+        set(BAPBridge.class, bridge, "lastTimeRemainingSampleSeconds", Long.valueOf(System.currentTimeMillis() / 1000L));
+        set(BAPBridge.class, bridge, "lastDistanceToDestinationM", Integer.valueOf(123456));
+        full = render(bridge, output, state, false, 1).position;
+        check("full summary adds distance after a compact long time: " + full,
+            full.startsWith("\u25CC ") && full.endsWith(" | 1:05 h | 123 km"));
+        Class scroll = Class.forName("com.luka.carplay.rgd.CurrentPositionScroll");
+        int width = ((Integer) call(scroll, null, "measureWidth64", new Class[]{String.class},
+            new Object[]{full})).intValue();
+        int budget = ((Integer) get(scroll, null, "WIDTH_64")).intValue();
+        check("24 h arrival | 1:05 h | 123 km fits FPK1 without scrolling (" + width / 64 + " px)",
+            width <= budget);
+        equal("small summary keeps its single time", "\u25CC 1 h 05 min",
+            render(bridge, output, state, true, 1).position);
+        set(BAPBridge.class, bridge, "lastTimeRemainingSeconds", Long.valueOf(2700));
+        set(BAPBridge.class, bridge, "lastDistanceToDestinationM", Integer.valueOf(8540));
+        full = render(bridge, output, state, false, 1).position;
+        check("under an hour keeps minutes, metric distance has one decimal: " + full,
+            full.endsWith(" | 45 min | 8,5 km"));
+        set(BAPBridge.class, bridge, "lastDistanceToDestinationM", Integer.valueOf(480));
+        full = render(bridge, output, state, false, 1).position;
+        check("short distance in metres: " + full, full.endsWith(" | 45 min | 500 m"));
+        de.audi.atip.metrics.Distance.setSystemUnit(de.audi.atip.metrics.Distance.MILES);
+        set(BAPBridge.class, bridge, "lastDistanceToDestinationM", Integer.valueOf(8540));
+        full = render(bridge, output, state, false, 1).position;
+        check("imperial HU gets miles: " + full, full.endsWith(" | 45 min | 5.3 mi"));
+        de.audi.atip.metrics.Distance.setSystemUnit(de.audi.atip.metrics.Distance.KM);
+        set(BAPBridge.class, bridge, "lastTimeRemainingSeconds", Long.valueOf(3900));
+        set(BAPBridge.class, bridge, "lastDistanceToDestinationM", Integer.valueOf(-1));
+        full = render(bridge, output, state, false, 1).position;
+        check("no distance keeps the long time form: " + full, full.endsWith(" | 1 h 05 min"));
+        set(BAPBridge.class, bridge, "lastDistanceToDestinationM", Integer.valueOf(0));
+        full = render(bridge, output, state, false, 1).position;
+        check("zero distance is left out: " + full, full.endsWith(" | 1 h 05 min"));
+        set(BAPBridge.class, bridge, "lastTimeRemainingSeconds", Long.valueOf(-1));
+        set(BAPBridge.class, bridge, "lastDistanceToDestinationM", Integer.valueOf(8540));
+        equal("distance without any time leaves road info", "Current Road",
+            render(bridge, output, state, false, 1).position);
+        set(BAPBridge.class, bridge, "lastDistanceToDestinationM", Integer.valueOf(-1));
+        de.audi.atip.metrics.Distance.setSystemUnit(savedUnit);
+
         /* Verify staged handoff resilience against intermediate deltas and fast double-clicks. */
         RouteGuidance.State staged = route();
         staged.mAfterRoad[0] = "NJ-31";

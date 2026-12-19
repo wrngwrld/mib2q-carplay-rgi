@@ -57,7 +57,7 @@ Open **CarPlay settings → Connection** to enable wireless and USB independentl
 </p>
 
 - **Keep the map in view.** Use Classic, Sport or the expanded map layout. Press **VIEW** to change the layout and turn the left steering-wheel roller to zoom. The map also works without a route. Both USB and Wi-Fi request up to **30 fps**. A [wired test in the car](docs/altscreen-and-video/WIRED_PERFORMANCE_2026-10-21.md) averaged **29.64 fps**.
-- **See the next turn.** Follow 3D arrows, roundabout exits, lane guidance and a distance bar in the cluster and on the optional HUD. Long road names scroll. Press **OK** on the left roller to switch between road information and arrival time with time remaining. The view picked with OK returns to the default after 20 s; the default view and that hold (20 s / 60 s / Until OK) are in [CarPlay settings](#cluster--navigation).
+- **See the next turn.** Follow 3D arrows, roundabout exits, lane guidance and a distance bar in the cluster and on the optional HUD. Long road names scroll. Press **OK** on the left roller to switch between road information and arrival time with time and distance remaining. The view picked with OK returns to the default after 20 s; the default view and that hold (20 s / 60 s / Until OK) are in [CarPlay settings](#cluster--navigation).
 
 <p align="center">
   <img src="assets/gallery/vc_lane_guidance.jpeg" alt="Recommended lanes below the next turn on the instrument cluster" width="31%" />

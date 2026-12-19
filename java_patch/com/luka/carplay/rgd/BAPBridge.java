@@ -1956,11 +1956,43 @@ public class BAPBridge {
         }
     }
 
+    /** Arrival | time left | distance left, e.g. "◌ 14:35 | 1:05 h | 123 km". With a distance,
+     *  times past the hour use the compact "1:05 h" so the usual line fits FPK1's 353 px
+     *  without scrolling; longer combinations scroll like any other long route text. */
     private String buildTripSummary() {
         String arrival = formatArrivalForText(currentArrivalSeconds());
-        String remaining = formatRemainingForText(currentRemainingSeconds());
-        if (arrival.length() == 0) return remaining;
-        return remaining.length() == 0 ? arrival : arrival + " | " + remaining;
+        String distance = formatDistanceForText(lastDistanceToDestinationM);
+        long remainingSeconds = currentRemainingSeconds();
+        String remaining = distance.length() > 0
+            ? formatRemainingCompactForText(remainingSeconds)
+            : formatRemainingForText(remainingSeconds);
+        /* Without any time the view stays on road info, as before: a bare distance has no
+         * marker and could pass for a road name. */
+        if (arrival.length() == 0 && remaining.length() == 0) return "";
+        StringBuffer out = new StringBuffer(arrival);
+        appendSummaryPart(out, remaining);
+        appendSummaryPart(out, distance);
+        return out.toString();
+    }
+
+    private static void appendSummaryPart(StringBuffer out, String part) {
+        if (part.length() == 0) return;
+        if (out.length() > 0) out.append(" | ");
+        out.append(part);
+    }
+
+    /** Distance left as the stock navigation formats it ("850 m", "8,5 km", "5.3 mi"), in the
+     *  HU's unit system; "" when unknown or when the stock formatter is unavailable. */
+    static String formatDistanceForText(int meters) {
+        if (meters <= 0) return "";
+        try {
+            int unit = isMetricDistanceUnits() ? Distance.KM : Distance.MILES;
+            String text = new Distance((float) meters, Distance.METERS)
+                .format(unit, Distance.MODE_DISTANCE2DESTINATION);
+            return text == null ? "" : text.trim();
+        } catch (Throwable t) {
+            return "";
+        }
     }
 
     private String buildShortSummary() {
@@ -2064,6 +2096,19 @@ public class BAPBridge {
         out.append(minutes / 60L).append(" h ");
         if (rest < 10L) out.append('0');
         out.append(rest).append(" min");
+        return out.toString();
+    }
+
+    /** "45 min" below the hour, "1:05 h" from there: the form used beside a distance. */
+    private static String formatRemainingCompactForText(long seconds) {
+        if (seconds < 0L) return "";
+        long minutes = (seconds + 59L) / 60L;
+        if (minutes < 60L) return String.valueOf(minutes) + " min";
+        long rest = minutes % 60L;
+        StringBuffer out = new StringBuffer();
+        out.append(minutes / 60L).append(':');
+        if (rest < 10L) out.append('0');
+        out.append(rest).append(" h");
         return out.toString();
     }
 
